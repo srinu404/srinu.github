@@ -208,6 +208,16 @@ header.scrolled nav { border-color: rgba(255, 255, 255, 0.14); box-shadow: 0 15p
 }
 .nav-links a:hover { color: #FFF; background: rgba(255, 255, 255, 0.06); }
 .nav-links a.active { color: var(--primary-light); background: rgba(255, 255, 255, 0.08); font-weight: 600; }
+.nav-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+.nav-audio-btn {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+  border: 1px solid var(--border); padding: 0.48rem 0.75rem; border-radius: 6px;
+  color: var(--primary-light); background: rgba(255, 255, 255, 0.04);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
+  transition: all .3s var(--ease);
+}
+.nav-audio-btn:hover { border-color: var(--border-active); background: rgba(255, 255, 255, 0.09); }
+.nav-audio-btn.muted { color: var(--text-muted); border-color: var(--border); }
 .nav-cta {
   font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; flex-shrink: 0;
   border: 1px solid var(--border-active); padding: 0.5rem 1.2rem; border-radius: 6px;
@@ -611,6 +621,7 @@ footer { background: transparent; border-top: 1px solid var(--border); padding: 
   }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a { font-size: 0.74rem; padding: 0.36rem 0.5rem; white-space: nowrap; }
+  .nav-audio-btn { font-size: 0.66rem; padding: 0.36rem 0.55rem; }
   .nav-cta { font-size: 0.66rem; padding: 0.38rem 0.65rem; border-radius: 8px; }
 
   .hero-title { font-size: clamp(2.2rem, 9.5vw, 3rem); margin-bottom: 1.15rem; }
@@ -704,7 +715,13 @@ footer { background: transparent; border-top: 1px solid var(--border); padding: 
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
     </div>
-    <a href="mailto:msrinivasreddy2112@gmail.com" class="nav-cta">CONTACT</a>
+    <div class="nav-actions">
+      <button type="button" id="welcomeAudioBtn" class="nav-audio-btn" onclick="handleWelcomeAudioClick()" title="Replay or toggle welcome voice">
+        <i class="fas fa-volume-up" id="welcomeAudioIcon"></i>
+        <span id="welcomeAudioLabel">VOICE</span>
+      </button>
+      <a href="mailto:msrinivasreddy2112@gmail.com" class="nav-cta">CONTACT</a>
+    </div>
   </nav>
 </header>
 
@@ -1002,6 +1019,103 @@ footer { background: transparent; border-top: 1px solid var(--border); padding: 
 </footer>
 
 <script>
+/* ── WELCOME VOICE AUDIO ──────────────────────── */
+(function(){
+  const welcomeMessage = 'Welcome to the portfolio of M Srinivas Reddy, Cloud and Network Security Engineer.';
+  let welcomeSpoken = false;
+  let audioMuted = false;
+
+  function playWelcomeChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const startTime = ctx.currentTime + idx * 0.12;
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.05, startTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + 0.36);
+      });
+    } catch (e) {}
+  }
+
+  function speakWelcome(forceReplay = false) {
+    if (audioMuted && !forceReplay) return;
+    if (!forceReplay && welcomeSpoken) return;
+    audioMuted = false;
+    updateAudioBtnUI();
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(welcomeMessage);
+      utterance.lang = 'en-US';
+      utterance.rate = 1.0;
+      utterance.pitch = 1.0;
+      utterance.onstart = () => {
+        welcomeSpoken = true;
+      };
+      utterance.onerror = () => {
+        playWelcomeChime();
+        welcomeSpoken = true;
+      };
+      window.speechSynthesis.speak(utterance);
+    } else {
+      playWelcomeChime();
+      welcomeSpoken = true;
+    }
+  }
+
+  function updateAudioBtnUI() {
+    const btn = document.getElementById('welcomeAudioBtn');
+    const icon = document.getElementById('welcomeAudioIcon');
+    const label = document.getElementById('welcomeAudioLabel');
+    if (!btn || !icon || !label) return;
+    if (audioMuted) {
+      btn.classList.add('muted');
+      icon.className = 'fas fa-volume-mute';
+      label.textContent = 'MUTED';
+    } else {
+      btn.classList.remove('muted');
+      icon.className = 'fas fa-volume-up';
+      label.textContent = 'VOICE';
+    }
+  }
+
+  window.handleWelcomeAudioClick = function() {
+    if (window.speechSynthesis && window.speechSynthesis.speaking) {
+      audioMuted = true;
+      window.speechSynthesis.cancel();
+      updateAudioBtnUI();
+      return;
+    }
+    audioMuted = false;
+    speakWelcome(true);
+  };
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      speakWelcome(false);
+    }, 900);
+  });
+
+  ['pointerdown', 'keydown'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      if (!welcomeSpoken && !audioMuted) {
+        speakWelcome(false);
+      }
+    }, { once: true, passive: true });
+  });
+})();
+
 /* ── HILTON PROJECT REPORT MODAL ──────────────── */
 function openHiltonReport(){
   const m=document.getElementById('hiltonReportModal');
