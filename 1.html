@@ -514,6 +514,204 @@ section { padding: 7rem 2rem; position: relative; z-index: 2; }
   border-top: 1px solid var(--border); padding-top: 1.1rem; margin-top: 1.25rem;
 }
 
+/* ═══ AI VOICE ASSISTANT WIDGET ═══════════════════ */
+#ai-assistant-wrap {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 2200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+.ai-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-active);
+  background: rgba(11, 15, 25, 0.92);
+  backdrop-filter: blur(14px);
+  color: #FFF;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 22px var(--primary-glow);
+  transition: all .25s var(--ease);
+}
+.ai-fab:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-light);
+}
+.ai-fab.listening {
+  border-color: #EF4444;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(239, 68, 68, 0.5);
+}
+.ai-fab-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+}
+.ai-fab.listening .ai-fab-dot {
+  background: #EF4444;
+  box-shadow: 0 0 12px #EF4444;
+  animation: aiPulse 1.1s infinite;
+}
+@keyframes aiPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
+.ai-panel {
+  display: none;
+  width: 360px;
+  max-width: calc(100vw - 2rem);
+  background: rgba(11, 15, 25, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-active);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72), 0 0 32px var(--primary-glow);
+  animation: hrPop 0.22s var(--ease);
+}
+.ai-panel.open { display: flex; flex-direction: column; }
+.ai-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+.ai-panel-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.ai-head-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.ai-mini-btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.ai-mini-btn:hover { border-color: var(--border-active); color: #FFF; }
+.ai-mini-btn.active { border-color: var(--border-active); color: var(--primary-light); background: rgba(16, 185, 129, 0.12); }
+.ai-status-bar {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--cyan);
+  padding: 0.42rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(6, 182, 212, 0.06);
+}
+.ai-messages {
+  padding: 0.85rem;
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.ai-msg {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  max-width: 90%;
+}
+.ai-msg.bot {
+  align-self: flex-start;
+  background: rgba(17, 24, 39, 0.9);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+.ai-msg.user {
+  align-self: flex-end;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid var(--border-active);
+  color: #FFF;
+}
+.ai-chips {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0 0.85rem 0.65rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ai-chips::-webkit-scrollbar { display: none; }
+.ai-chip {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .2s;
+}
+.ai-chip:hover { border-color: var(--border-active); color: var(--primary-light); }
+.ai-input-row {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.7rem 0.85rem;
+  border-top: 1px solid var(--border);
+  background: rgba(3, 7, 18, 0.65);
+}
+.ai-input-row input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(17, 24, 39, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  outline: none;
+}
+.ai-input-row input:focus { border-color: var(--border-active); }
+.ai-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-active);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--primary-light);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all .2s;
+}
+.ai-icon-btn:hover { background: var(--primary); color: #030712; }
+.ai-icon-btn.mic-live {
+  background: #EF4444;
+  border-color: #EF4444;
+  color: #FFF;
+  animation: aiPulse 1.1s infinite;
+}
+
 /* ═══ SKILLS ══════════════════════════════════════ */
 #skills { background: transparent; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
@@ -664,6 +862,8 @@ footer { background: transparent; border-top: 1px solid var(--border); padding: 
   footer { padding: 3.5rem 1.15rem 2rem; }
   .footer-bottom { margin-top: 2rem; }
   .footer-bottom p { font-size: 0.82rem; }
+
+  #ai-assistant-wrap { right: 0.75rem; bottom: 0.75rem; }
 }
 </style>
 </head>
@@ -716,7 +916,7 @@ footer { background: transparent; border-top: 1px solid var(--border); padding: 
       <a href="#education">Education</a>
     </div>
     <div class="nav-actions">
-      <button type="button" id="welcomeAudioBtn" class="nav-audio-btn" onclick="handleWelcomeAudioClick()" title="Replay or toggle welcome voice">
+      <button type="button" id="welcomeAudioBtn" class="nav-audio-btn" onclick="handleWelcomeAudioClick()" title="Replay or mute welcome voice">
         <i class="fas fa-volume-up" id="welcomeAudioIcon"></i>
         <span id="welcomeAudioLabel">VOICE</span>
       </button>
@@ -989,6 +1189,45 @@ footer { background: transparent; border-top: 1px solid var(--border); padding: 
   </div>
 </section>
 
+<!-- AI VOICE & CHAT ASSISTANT WIDGET -->
+<div id="ai-assistant-wrap">
+  <div class="ai-panel" id="aiPanel">
+    <div class="ai-panel-head">
+      <div class="ai-panel-title"><i class="fas fa-robot"></i> MSR VOICE ASSISTANT</div>
+      <div class="ai-head-btns">
+        <button type="button" id="aiSpeakToggleBtn" class="ai-mini-btn active" onclick="toggleAssistantVoice()">SPEAK: ON</button>
+        <button type="button" class="ai-mini-btn" onclick="toggleAssistantPanel(false)" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="ai-status-bar" id="aiStatusBar">Ready — Click Mic to speak or type below</div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg bot">Hi! Ask me for an introduction, skills, experience, projects (like Hilton AP Tracker or AWS Exam Portal), or certifications.</div>
+    </div>
+    <div class="ai-chips">
+      <button type="button" class="ai-chip" onclick="askAssistant('Give an introduction')">Give Introduction</button>
+      <button type="button" class="ai-chip" onclick="askAssistant('Explain Hilton project')">Hilton Project</button>
+      <button type="button" class="ai-chip" onclick="askAssistant('What are your skills?')">Skills</button>
+      <button type="button" class="ai-chip" onclick="askAssistant('Tell me about your experience')">Experience</button>
+      <button type="button" class="ai-chip" onclick="askAssistant('Show all projects')">All Projects</button>
+    </div>
+    <form class="ai-input-row" onsubmit="event.preventDefault(); submitAssistantText();">
+      <input type="text" id="aiTextInput" placeholder="Ask about skills, projects, intro...">
+      <button type="button" id="aiMicBtn" class="ai-icon-btn" onclick="toggleContinuousMic()" title="Toggle continuous microphone">
+        <i class="fas fa-microphone"></i>
+      </button>
+      <button type="submit" class="ai-icon-btn" title="Send">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <button type="button" id="aiFabBtn" class="ai-fab" onclick="toggleAssistantPanel()">
+    <span class="ai-fab-dot"></span>
+    <i class="fas fa-microphone-alt"></i>
+    <span id="aiFabLabel">ASK AI VOICE</span>
+  </button>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-grid">
@@ -1019,101 +1258,372 @@ footer { background: transparent; border-top: 1px solid var(--border); padding: 
 </footer>
 
 <script>
-/* ── WELCOME VOICE AUDIO ──────────────────────── */
+/* ── WELCOME VOICE AUDIO + PAGE-AWARE AI ASSISTANT ── */
 (function(){
-  const welcomeMessage = 'Welcome to the portfolio of M Srinivas Reddy, Cloud and Network Security Engineer.';
+  const welcomeMessage = 'Welcome to the portfolio of M Srinivas Reddy, Cloud and Network Security Engineer. You can open the AI Voice Assistant anytime to ask about skills, experience, or projects.';
   let welcomeSpoken = false;
-  let audioMuted = false;
+  let voiceEnabled = true;
+  let continuousListening = false;
+  let isSpeaking = false;
+  let recognition = null;
 
   function playWelcomeChime() {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
-      const notes = [523.25, 659.25, 783.99];
-      notes.forEach((freq, idx) => {
+      [523.25, 659.25, 783.99].forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.value = freq;
-        const startTime = ctx.currentTime + idx * 0.12;
+        const startTime = ctx.currentTime + idx * 0.11;
         gain.gain.setValueAtTime(0.001, startTime);
-        gain.gain.exponentialRampToValueAtTime(0.05, startTime + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.045, startTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.32);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(startTime);
-        osc.stop(startTime + 0.36);
+        osc.stop(startTime + 0.34);
       });
     } catch (e) {}
   }
 
-  function speakWelcome(forceReplay = false) {
-    if (audioMuted && !forceReplay) return;
+  function updateVoiceUI() {
+    const navBtn = document.getElementById('welcomeAudioBtn');
+    const navIcon = document.getElementById('welcomeAudioIcon');
+    const navLabel = document.getElementById('welcomeAudioLabel');
+    const speakBtn = document.getElementById('aiSpeakToggleBtn');
+
+    if (navBtn && navIcon && navLabel) {
+      navBtn.classList.toggle('muted', !voiceEnabled);
+      navIcon.className = voiceEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+      navLabel.textContent = voiceEnabled ? 'VOICE' : 'MUTED';
+    }
+    if (speakBtn) {
+      speakBtn.classList.toggle('active', voiceEnabled);
+      speakBtn.textContent = voiceEnabled ? 'SPEAK: ON' : 'SPEAK: OFF';
+    }
+  }
+
+  function speakText(text, onDone) {
+    if (!voiceEnabled || !('speechSynthesis' in window)) {
+      if (onDone) onDone();
+      return;
+    }
+
+    if (recognition && continuousListening) {
+      try { recognition.stop(); } catch (e) {}
+    }
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 1.02;
+    utterance.pitch = 1.0;
+
+    utterance.onstart = () => {
+      isSpeaking = true;
+      setStatus('Speaking...');
+    };
+
+    utterance.onend = () => {
+      isSpeaking = false;
+      if (onDone) onDone();
+      if (continuousListening) startRecognitionSafe();
+      else setStatus('Ready — Click Mic to speak or type below');
+    };
+
+    utterance.onerror = () => {
+      isSpeaking = false;
+      if (onDone) onDone();
+      if (continuousListening) startRecognitionSafe();
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  window.triggerWelcomeVoice = function(forceReplay = false) {
+    if (!voiceEnabled && !forceReplay) return;
     if (!forceReplay && welcomeSpoken) return;
-    audioMuted = false;
-    updateAudioBtnUI();
+    voiceEnabled = true;
+    updateVoiceUI();
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(welcomeMessage);
-      utterance.lang = 'en-US';
-      utterance.rate = 1.0;
-      utterance.pitch = 1.0;
-      utterance.onstart = () => {
-        welcomeSpoken = true;
-      };
-      utterance.onerror = () => {
-        playWelcomeChime();
-        welcomeSpoken = true;
-      };
-      window.speechSynthesis.speak(utterance);
+      const u = new SpeechSynthesisUtterance(welcomeMessage);
+      u.lang = 'en-US';
+      u.rate = 1.02;
+      u.onstart = () => { welcomeSpoken = true; };
+      u.onerror = () => { playWelcomeChime(); };
+      window.speechSynthesis.speak(u);
     } else {
       playWelcomeChime();
       welcomeSpoken = true;
     }
-  }
-
-  function updateAudioBtnUI() {
-    const btn = document.getElementById('welcomeAudioBtn');
-    const icon = document.getElementById('welcomeAudioIcon');
-    const label = document.getElementById('welcomeAudioLabel');
-    if (!btn || !icon || !label) return;
-    if (audioMuted) {
-      btn.classList.add('muted');
-      icon.className = 'fas fa-volume-mute';
-      label.textContent = 'MUTED';
-    } else {
-      btn.classList.remove('muted');
-      icon.className = 'fas fa-volume-up';
-      label.textContent = 'VOICE';
-    }
-  }
+  };
 
   window.handleWelcomeAudioClick = function() {
     if (window.speechSynthesis && window.speechSynthesis.speaking) {
-      audioMuted = true;
+      voiceEnabled = false;
       window.speechSynthesis.cancel();
-      updateAudioBtnUI();
+      updateVoiceUI();
       return;
     }
-    audioMuted = false;
-    speakWelcome(true);
+    voiceEnabled = true;
+    window.triggerWelcomeVoice(true);
   };
 
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      speakWelcome(false);
-    }, 900);
-  });
+  window.toggleAssistantVoice = function() {
+    voiceEnabled = !voiceEnabled;
+    if (!voiceEnabled && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    updateVoiceUI();
+  };
 
+  // Fallback for strict autoplay browsers: speaks immediately on first interaction
   ['pointerdown', 'keydown'].forEach(evt => {
     document.addEventListener(evt, () => {
-      if (!welcomeSpoken && !audioMuted) {
-        speakWelcome(false);
+      if (!welcomeSpoken && voiceEnabled) {
+        window.triggerWelcomeVoice(false);
       }
     }, { once: true, passive: true });
   });
+
+  /* ── READ LIVE CONTENT FROM WEBPAGE DOM ───────── */
+  function readSiteKnowledge() {
+    const name = document.querySelector('.card-name')?.textContent.trim() || 'M Srinivas Reddy';
+    const role = document.querySelector('.card-role')?.textContent.trim() || 'Cloud & Network Engineer';
+    const whoami = document.querySelector('.hero-cmd .resp')?.textContent.trim() || '';
+
+    const experiences = Array.from(document.querySelectorAll('#experience .tl-entry')).map(el => ({
+      date: el.querySelector('.tl-date')?.textContent.trim() || '',
+      title: el.querySelector('.tl-title')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      company: el.querySelector('.tl-company')?.textContent.trim() || '',
+      points: Array.from(el.querySelectorAll('.tl-pt span')).map(s => s.textContent.trim())
+    }));
+
+    const projects = Array.from(document.querySelectorAll('#projects .proj-scene')).map(el => ({
+      title: el.querySelector('.proj-title')?.textContent.trim() || '',
+      desc: el.querySelector('.back-desc')?.textContent.trim() || '',
+      tags: Array.from(el.querySelectorAll('.cube-f .ptag')).map(t => t.textContent.trim()),
+      link: el.querySelector('.back-link')?.getAttribute('href') || ''
+    }));
+
+    const hiltonDetails = Array.from(document.querySelectorAll('#hiltonReportModal .hr-sec')).map(sec => ({
+      heading: sec.querySelector('h4')?.textContent.trim() || '',
+      items: Array.from(sec.querySelectorAll('li')).map(li => li.textContent.replace(/\s+/g, ' ').trim())
+    }));
+
+    const skills = Array.from(document.querySelectorAll('#skills .skill-card')).map(card => ({
+      category: card.querySelector('.sk-cat')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      items: Array.from(card.querySelectorAll('.sk-pill')).map(p => p.textContent.trim())
+    }));
+
+    const education = Array.from(document.querySelectorAll('#education .edu-card')).map(card => ({
+      degree: card.querySelector('.edu-deg')?.textContent.trim() || '',
+      inst: card.querySelector('.edu-inst')?.textContent.trim() || '',
+      year: card.querySelector('.edu-yr')?.textContent.trim() || '',
+      score: card.querySelector('.edu-score')?.textContent.trim() || ''
+    }));
+
+    const certs = Array.from(document.querySelectorAll('#education .cert-item')).map(item => ({
+      name: item.querySelector('.cert-name')?.textContent.trim() || '',
+      by: item.querySelector('.cert-by')?.textContent.trim() || '',
+      year: item.querySelector('.cert-yr')?.textContent.trim() || ''
+    }));
+
+    const phone = document.querySelector('.footer-phone')?.textContent.trim() || '';
+    const email = document.querySelector('.footer-email')?.textContent.trim() || '';
+
+    return { name, role, whoami, experiences, projects, hiltonDetails, skills, education, certs, phone, email };
+  }
+
+  function buildAnswer(rawQuery) {
+    const q = rawQuery.toLowerCase().trim();
+    const kb = readSiteKnowledge();
+
+    // 1. Introduction / About
+    if (/(intro|introduce|yourself|who are you|about|summary|overview|profile)/.test(q)) {
+      const currentJob = kb.experiences[0];
+      const topSkills = kb.skills.slice(0, 3).map(s => `${s.category} (${s.items.slice(0, 4).join(', ')})`).join('; ');
+      const projNames = kb.projects.map(p => p.title).join(', ');
+      const edu = kb.education[0];
+      return `Hello! I am ${kb.name}, a ${kb.role} and ${kb.whoami}. Currently, I work as a ${currentJob ? currentJob.title + ' at ' + currentJob.company : 'Network Engineer'}, holding a ${edu ? edu.degree + ' from ' + edu.inst : 'Computer Science degree'} along with CCNA and AWS Certified Cloud Practitioner credentials. My core technical strengths include ${topSkills}. On this portfolio, I have showcased key projects such as ${projNames}.`;
+    }
+
+    // 2. Hilton Project specifically
+    if (/(hilton|ap tracker|access point|barcode)/.test(q)) {
+      const hilton = kb.projects.find(p => p.title.toLowerCase().includes('hilton'));
+      const features = kb.hiltonDetails.find(s => s.heading.toLowerCase().includes('feature'));
+      const uses = kb.hiltonDetails.find(s => s.heading.toLowerCase().includes('use'));
+      return `${hilton ? hilton.title : 'Hilton Hotel AP Tracker'}: ${hilton ? hilton.desc : ''} Key capabilities include: ${features ? features.items.slice(0, 3).join(' ') : ''} Primary uses: ${uses ? uses.items.join(' ') : ''} You can test it live at hilton.gt.tc or click Report on the project card.`;
+    }
+
+    // 3. Specific other projects
+    const matchedProj = kb.projects.find(p => {
+      const words = p.title.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+      return words.some(w => q.includes(w));
+    });
+    if (matchedProj && !/(all project|projects|work)/.test(q)) {
+      return `${matchedProj.title} (${matchedProj.tags.join(', ')}): ${matchedProj.desc}`;
+    }
+
+    // 4. All Projects
+    if (/(project|portfolio|work|built|apps)/.test(q)) {
+      const list = kb.projects.map((p, i) => `${i + 1}. ${p.title}: ${p.desc}`).join(' ');
+      return `Here are the ${kb.projects.length} featured projects on this website: ${list}`;
+    }
+
+    // 5. Skills
+    if (/(skill|tech|stack|cloud|network|aws|cisco|ekahu|python|linux|tools)/.test(q)) {
+      const matchedCat = kb.skills.find(s => q.includes(s.category.toLowerCase().split(' ')[0]));
+      if (matchedCat) {
+        return `In ${matchedCat.category}, the listed skills are: ${matchedCat.items.join(', ')}.`;
+      }
+      const summary = kb.skills.map(s => `${s.category}: ${s.items.slice(0, 5).join(', ')}`).join('. ');
+      return `Technical skills on this website span ${kb.skills.length} areas — ${summary}.`;
+    }
+
+    // 6. Experience
+    if (/(experience|work|job|company|konverge|medini|vstand|career|milestone)/.test(q)) {
+      const expText = kb.experiences.map(e => `${e.title} at ${e.company} (${e.date}): ${e.points[0] || ''}`).join(' ');
+      return `Professional milestones include: ${expText}`;
+    }
+
+    // 7. Education & Certifications
+    if (/(education|college|degree|cgpa|cert|ccna|aws|nasscom|study)/.test(q)) {
+      const eduText = kb.education.map(e => `${e.degree} from ${e.inst} (${e.year}, ${e.score})`).join('; ');
+      const certText = kb.certs.map(c => `${c.name} by ${c.by} (${c.year})`).join(', ');
+      return `Education: ${eduText}. Certifications: ${certText}.`;
+    }
+
+    // 8. Contact / Resume / Open to work
+    if (/(contact|email|phone|number|hire|resume|cv|reach|linkedin|github)/.test(q)) {
+      return `${kb.name} is open to roles in NOC/Network Engineering, Cloud Support, AWS Cloud Engineering, and Cyber Security. You can reach out via email at ${kb.email} or phone at ${kb.phone}, or download the resume using the View Resume button.`;
+    }
+
+    return `I read this portfolio for ${kb.name} (${kb.role}). Ask me to give an introduction, explain the Hilton AP Tracker or other projects, list technical skills, review work experience, or share education and certifications.`;
+  }
+
+  function appendMessage(text, sender) {
+    const box = document.getElementById('aiMessages');
+    if (!box) return;
+    const div = document.createElement('div');
+    div.className = `ai-msg ${sender}`;
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function setStatus(text) {
+    const bar = document.getElementById('aiStatusBar');
+    if (bar) bar.textContent = text;
+  }
+
+  window.askAssistant = function(question) {
+    if (!question || !question.trim()) return;
+    appendMessage(question.trim(), 'user');
+    const answer = buildAnswer(question);
+    appendMessage(answer, 'bot');
+    speakText(answer);
+  };
+
+  window.submitAssistantText = function() {
+    const input = document.getElementById('aiTextInput');
+    if (!input || !input.value.trim()) return;
+    const q = input.value;
+    input.value = '';
+    window.askAssistant(q);
+  };
+
+  window.toggleAssistantPanel = function(forceState) {
+    const panel = document.getElementById('aiPanel');
+    if (!panel) return;
+    const next = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+    panel.classList.toggle('open', next);
+  };
+
+  /* ── CONTINUOUS MICROPHONE LISTENING ──────────── */
+  function initSpeechRecognition() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) return null;
+
+    const rec = new SpeechRec();
+    rec.lang = 'en-US';
+    rec.continuous = false;
+    rec.interimResults = false;
+
+    rec.onstart = () => {
+      setStatus('Listening... Speak your question');
+      updateMicUI(true);
+    };
+
+    rec.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      if (transcript && transcript.trim()) {
+        window.askAssistant(transcript);
+      }
+    };
+
+    rec.onerror = (event) => {
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        continuousListening = false;
+        updateMicUI(false);
+        setStatus('Microphone permission blocked — type below');
+      }
+    };
+
+    rec.onend = () => {
+      if (continuousListening && !isSpeaking) {
+        setTimeout(() => startRecognitionSafe(), 250);
+      } else if (!continuousListening) {
+        updateMicUI(false);
+        setStatus('Ready — Click Mic to speak or type below');
+      }
+    };
+
+    return rec;
+  }
+
+  function startRecognitionSafe() {
+    if (!recognition) recognition = initSpeechRecognition();
+    if (!recognition) {
+      setStatus('Voice input unsupported in this browser — type below');
+      continuousListening = false;
+      updateMicUI(false);
+      return;
+    }
+    try {
+      recognition.start();
+    } catch (e) {}
+  }
+
+  function updateMicUI(active) {
+    const micBtn = document.getElementById('aiMicBtn');
+    const fabBtn = document.getElementById('aiFabBtn');
+    const fabLabel = document.getElementById('aiFabLabel');
+    if (micBtn) micBtn.classList.toggle('mic-live', active);
+    if (fabBtn) fabBtn.classList.toggle('listening', active);
+    if (fabLabel) fabLabel.textContent = active ? 'LISTENING...' : 'ASK AI VOICE';
+  }
+
+  window.toggleContinuousMic = function() {
+    continuousListening = !continuousListening;
+    if (continuousListening) {
+      window.toggleAssistantPanel(true);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      startRecognitionSafe();
+    } else {
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      updateMicUI(false);
+      setStatus('Mic stopped — Click Mic to listen again');
+    }
+  };
 })();
 
 /* ── HILTON PROJECT REPORT MODAL ──────────────── */
@@ -1240,7 +1750,15 @@ function printHiltonReport(){
   addLine();
   const iv=setInterval(()=>{
     pct+=Math.random()*12+4;
-    if(pct>=100){pct=100;clearInterval(iv);setTimeout(()=>{loader.classList.add('done');startTypewriter();animCounters();},450);}
+    if(pct>=100){
+      pct=100;clearInterval(iv);
+      setTimeout(()=>{
+        loader.classList.add('done');
+        startTypewriter();
+        animCounters();
+        if (window.triggerWelcomeVoice) window.triggerWelcomeVoice(false);
+      },450);
+    }
     if(Math.random()>.6)addLine();
     numEl.textContent=Math.floor(pct);barEl.style.width=pct+'%';
   },120);
